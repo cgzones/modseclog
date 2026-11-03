@@ -129,7 +129,7 @@ impl ProcessProgressScreen {
                             .send(AppTask::ProcessFile(file_to_process))
                             .expect("task thread should not die before TUI thread");
                     } else {
-                        assert!(self.finished == self.total);
+                        assert_eq!(self.finished, self.total);
 
                         return Ok(Succession::Overview((
                             parsed_events,
